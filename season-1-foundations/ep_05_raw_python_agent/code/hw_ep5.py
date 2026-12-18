@@ -59,6 +59,7 @@ def currency_convert(amount: float, from_currency: str, to_currency: str) -> str
     from_currency = from_currency.upper()
     to_currency = to_currency.upper()
 
+
     key = (from_currency, to_currency)
 
     if key not in rates:
@@ -68,7 +69,13 @@ def currency_convert(amount: float, from_currency: str, to_currency: str) -> str
 
     return f"{converted:.2f} {to_currency}"
 
-TOOLS = {t.name: t for t in [search,calculator,currency_convert]}
+
+# @tool
+# def news(name :str)->str:
+#     "get the news of the given name"
+    
+
+TOOLS = {t.name: t for t in [search, calculator, currency_convert]}
 
 def run_tool(name: str ,args: dict) ->str:
     fn = TOOLS.get(name)
