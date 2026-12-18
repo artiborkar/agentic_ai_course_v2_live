@@ -58,6 +58,7 @@ def currency_convert(amount: float, from_currency: str, to_currency: str) -> str
 
     from_currency = from_currency.upper()
     to_currency = to_currency.upper()
+
     key = (from_currency, to_currency)
 
     if key not in rates:

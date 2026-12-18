@@ -1,4 +1,3 @@
-from concurrent.futures import Executor
 import os 
 from pathlib import Path
 from dotenv import load_dotenv
@@ -6,7 +5,6 @@ from rich import print
 from langchain_core.tools import tool
 from langchain_core.messages import HumanMessage , ToolMessage , SystemMessage
 from langchain.chat_models import init_chat_model
-
 load_dotenv()
 MODEL = os.getenv("GROQ_MODEL","groq:qwen/qwen3.8-27b")
 
@@ -70,7 +68,7 @@ def run_agent(question:str) ->str:
             return ai.content
 
         for tc in ai.tool_calls:
-            print(f"[yellow]Step {step} - REASON_ACT:[/yellow] {tc['name']}({tc['args']})")
+            print(f"[yellow]Step {step} - REASON+ACT:[/yellow] {tc['name']}({tc['args']})")
             result = run_tool(tc['name'],tc['args'])
             print(f"[green]  OBSERVE:[/green] {result}")
             messages.append(ToolMessage(content=result,tool_call_id=tc['id']))
@@ -79,15 +77,24 @@ def run_agent(question:str) ->str:
 
 
 def main():
-    question = "What is the population of japan divied by 2?"
+    # question = "What is the population of japan divied by 2?"
     
-    responce = run_agent(question)
-    print(f"\n[bold green]Agent:[/bold green]{responce}")
+    # responce = run_agent(question)
+    # print(f"\n[bold green]Agent:[/bold green]{responce}")
     
 
-    question2= "What is the population of India"
-    responce2= run_agent(question2)
-    print(f"\n[bold green]Agent:[/bold green] {responce2}")
+    # question2= "What is the population of India"
+    # responce2= run_agent(question2)
+    # print(f"\n[bold green]Agent:[/bold green] {responce2}")
+
+    while True:
+        print("[bold cyan]USER > [/bold cyan]",end="")
+        user_input = input()
+        if user_input.lower() == "exit":
+            break
+        responce = run_agent(user_input)
+        print(f"\n[bold green] Agent > [/bold green] {responce}")
+
 
 if __name__ == "__main__":
     main()
