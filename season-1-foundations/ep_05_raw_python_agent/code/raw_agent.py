@@ -75,7 +75,6 @@ def run_agent(question:str) ->str:
 
     return "Stopped: reached the max step limit (bounded autonomy safeguard)."
 
-
 def main():
     # question = "What is the population of japan divied by 2?"
     
@@ -83,18 +82,28 @@ def main():
     # print(f"\n[bold green]Agent:[/bold green]{responce}")
     
 
+    # question = "What is the population of japan divied by 2?"
+    
+    # responce = run_agent(question)
+    # print(f"\n[bold green]Agent:[/bold green]{responce}")
+    
     # question2= "What is the population of India"
     # responce2= run_agent(question2)
     # print(f"\n[bold green]Agent:[/bold green] {responce2}")
 
     while True:
-        print("[bold cyan]USER > [/bold cyan]",end="")
+        print("[bold cyan]USER:[/bold cyan]",end="")
         user_input = input()
         if user_input.lower() == "exit":
             break
         responce = run_agent(user_input)
+
         print(f"\n[bold green] Agent > [/bold green] {responce}")
 
+
+        print(f"[bold cyan]Agent:[/bold cyan]{responce}")
+
+        
 
 if __name__ == "__main__":
     main()
