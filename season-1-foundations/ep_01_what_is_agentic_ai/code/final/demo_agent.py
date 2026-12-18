@@ -29,9 +29,11 @@ from langchain.agents import create_agent   # v1 API (replaces create_react_agen
 
 # STEP 1 — Load secrets from .env (never hardcode/log API keys).
 load_dotenv()
-MODEL = os.getenv("DEMO_MODEL", "openai:gpt-5.6-luna")
+# MODEL = os.getenv("DEMO_MODEL", "openai:gpt-5.6-luna")
 
+MODEL = os.getenv("DEMO_MODEL", "groq:qwen/qwen3.8-27b")
 
+# 
 # STEP 2 — Give the agent its first "hand": a calculator tool.
 # The function name + docstring + type hints become the tool's description,
 # which the model reads to decide WHEN to use it.
@@ -60,7 +62,7 @@ def main() -> None:
     # STEP 4 — Create the agent: a model + its tools. That's it.
     # We tell it to ALWAYS use the tools so the loop is visible in the demo.
     agent = create_agent(
-        model=MODEL,
+        model = MODEL,
         tools=[calculator, search],
         system_prompt=(
             "You are a tool-using agent. You MUST use the calculator tool for any "
